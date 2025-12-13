@@ -35,3 +35,16 @@ def isCollisionRect(points1, points2):
     return True
 
 
+def intersectionAreaRect(points1, points2):
+    if not isCorrectRect(points1):
+        raise ValueError("1й прямоугольник некоректный")
+    if not isCorrectRect(points2):
+        raise ValueError("2й прямоугольник некоректный")
+
+    if not isCollisionRect(points1, points2):
+        return 0
+    
+    width = min(points1[1][0], points2[1][0]) - max(points1[0][0], points2[0][0])
+    height = min(points1[1][1], points2[1][1]) - max(points1[0][1], points2[0][1])
+
+    return width * height
