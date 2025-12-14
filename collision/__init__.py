@@ -48,3 +48,31 @@ def intersectionAreaRect(points1, points2):
     height = min(points1[1][1], points2[1][1]) - max(points1[0][1], points2[0][1])
 
     return width * height
+
+
+def intersectionAreaMultiRect(points):
+    for i in range(len(points)):
+        if not isCorrectRect(points[i]):
+            raise RectCorrectError(f"{i}й прямоугольник некоректный")
+    
+    if not points:
+        return 0
+
+    current_rect = points[0]
+
+    for i in range(1, len(points)):
+        if not isCollisionRect(current_rect, points[i]):
+            return 0
+        
+        left = max(current_rect[0][0], points[i][0][0])
+        bottom = max(current_rect[0][1], points[i][0][1])
+        right = min(current_rect[1][0], points[i][1][0])
+        top = min(current_rect[1][1], points[i][1][1])
+        
+        current_rect = [(left, bottom), (right, top)]
+    
+    width = current_rect[1][0] - current_rect[0][0]
+    height = current_rect[1][1] - current_rect[0][1]
+    return width * height
+
+
